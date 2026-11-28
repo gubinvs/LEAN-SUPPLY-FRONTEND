@@ -59,8 +59,6 @@ const InformationPanel = ({ role }) => {
           emailCollaboratorProvider : e
       }
 
-
-      console.log(newData);
       // Отправляем данные о новом менеджере компании
       try {
           const response = await fetch(
