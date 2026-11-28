@@ -1,14 +1,11 @@
-import ApiUrl from "../ApiUrl.js";
-
+import { addComponent } from "../../api/componentsApi.js";
 
 // Отправляем данные на сервер для редактирования базы данных
-// selectedManufacturer наименование производителя 
-// selectedUnit наименование единицы измерения 
-// manufacturer массив  данных производителей 
+// selectedManufacturer наименование производителя
+// manufacturer массив данных производителей
 // unitMeasurement  массив с данными о единицах измерения
 
-
-export const handleSaveComponent = (
+export const handleSaveComponent = async (
     vendorCode,
     name,
     selectedManufacturer,
@@ -16,6 +13,12 @@ export const handleSaveComponent = (
     manufacturer,
     unitMeasurement
 ) => {
+    // Валидацию вынесли ПЕРЕД отправкой запроса и записью в localStorage
+    if (vendorCode.includes("/")) {
+        alert("Артикул не должен содержать символ '/'. Пожалуйста, используйте другой.");
+        return;
+    }
+
     const selectedManuf = manufacturer.find(item => item.nameManufacturer === selectedManufacturer);
     const guidIdManufact = selectedManuf ? selectedManuf.guidIdManufacturer : null;
 
@@ -38,29 +41,11 @@ export const handleSaveComponent = (
     localStorage.removeItem("selectedManufacturerPreviousEntry");
     localStorage.removeItem("selectedUnitPreviousEntry");
 
-
-
-    if (vendorCode.includes("/")) {
-        alert("Артикул не должен содержать символ '/'. Пожалуйста, используйте другой.");
-        return;
-    }
-
-    fetch(ApiUrl + "/api/AddComponent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(requestBody)
-    })
-    .then(response => {
-        if (response.ok) {
-            alert("Компонент успешно записан.");
-            window.location.reload();
-        } else {
-            return response.json().then(err => {
-                alert("Ошибка при сохранении: " + (err.message || response.status));
-            });
-        }
-    })
-    .catch(error => {
+    try {
+        await addComponent(requestBody);
+        alert("Компонент успешно записан.");
+        window.location.reload();
+    } catch (error) {
         alert("Сетевая ошибка: " + error.message);
-    });
+    }
 };

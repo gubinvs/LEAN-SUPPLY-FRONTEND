@@ -1,6 +1,6 @@
 import {useState, useEffect} from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import ApiUrl from "./js/ApiUrl.js";
+import { fetchAllComponents } from "./api/componentsApi.js";
 import ListComponent from './ListComponent/ListComponent';
 import AuthorizationForm from './RegistrationForm/AuthorizationForm.jsx';
 import RegistrationForm from './RegistrationForm/RegistrationForm.jsx';
@@ -47,14 +47,7 @@ const App = () => {
 
   // Запрос полного списка номенклатуры в базе данных
   useEffect(() => {
-      fetch(ApiUrl + "/api/ReturnListDataComponent", {
-          method: "GET",
-          headers: { "Content-Type": "application/json" },
-      })
-          .then((response) => {
-              if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-              return response.json();
-          })
+      fetchAllComponents()
           .then((data) => {
               setComponents(data || []);
               setLoading(false);

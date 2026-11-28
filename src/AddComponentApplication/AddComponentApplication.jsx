@@ -1,7 +1,8 @@
 import { useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 import "./addComponentApplication.css";
-import ApiUrl from "../js/ApiUrl.js";
+import { fetchProviders, fetchManufacturers, fetchUnitMeasurements } from "../api/referenceApi.js";
+import { fetchPricesByArticle, changePrice } from "../api/componentsApi.js";
 import { handleAnalyzeClick } from "../js/Utilits/handleAnalyzeClick.js";
 import { handleSaveComponent } from "../js/Utilits/handleSaveComponent.js";
 import { useRoleId } from "../js/Utilits/roleId.js";
@@ -100,10 +101,9 @@ const AddComponentApplication = (
     };
 
     // Загрузка списка компаний поставщиков
-    async function loadProviders() {
+    const loadProviders = async () => {
         try {
-            const response = await fetch(ApiUrl + "/api/ReturnListProvider");
-            const result = await response.json();
+            const result = await fetchProviders();
             setProviders(result.providers);
         } catch (error) {
             console.error("Ошибка загрузки поставщиков:", error);
@@ -126,13 +126,12 @@ const AddComponentApplication = (
 
 
     // Загрузка списка наименований производителей
-    async function loadManufacturer() {
+    const loadManufacturer = async () => {
         try {
-            const responseManufacturer = await fetch(ApiUrl + "/api/ReturnListManufacturer");
-            const allManufacturer = await responseManufacturer.json();
+            const allManufacturer = await fetchManufacturers();
             setManufacturer(allManufacturer.manufacturer);
         } catch (error) {
-            console.error("Ошибка загрузки поставщиков:", error);
+            console.error("Ошибка загрузки производителей:", error);
         }
     }
 
@@ -142,13 +141,12 @@ const AddComponentApplication = (
 
 
     // Загрузка списка единиц измерения
-    async function loadUnitMeasurement() {
+    const loadUnitMeasurement = async () => {
         try {
-            const responseUnit = await fetch(ApiUrl + "/api/ReturnListUnitMeasurement");
-            const allUnit = await responseUnit.json();
+            const allUnit = await fetchUnitMeasurements();
             setUnitMeasurement(allUnit.unitMeasurement);
         } catch (error) {
-            console.error("Ошибка загрузки поставщиков:", error);
+            console.error("Ошибка загрузки единиц измерения:", error);
         }
     }
 
@@ -165,51 +163,32 @@ const AddComponentApplication = (
         }
 
         try {
-            const response = await fetch(ApiUrl + '/api/ChangePrice', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    vendorCodeComponent: article,
-                    guidIdProvider: providerId,
-                    priceComponent: parseFloat(price),
-                    deliveryTimeComponent: deliveryTerm,
-                    
-                })
+            await changePrice({
+                vendorCodeComponent: article,
+                guidIdProvider: providerId,
+                priceComponent: parseFloat(price),
+                deliveryTimeComponent: deliveryTerm,
             });
 
-            if (response.ok) {
-                // alert("Цена успешно записана!");
-                setPrice('');
-                setDeliveryTerm('');
-                // Очистим данные автозаполнения полей после добавления нового артикула
-                localStorage.removeItem("handleSaveComponent");
-                localStorage.removeItem("articlePreviousEntry");
-                localStorage.removeItem("namePreviousEntry");
-                localStorage.removeItem("selectedManufacturerPreviousEntry");
-                localStorage.removeItem("selectedUnitPreviousEntry");
-                // Перезагрузим страницу
-                window.location.reload();
-            } else {
-                const errorText = await response.text();
-                alert(`Ошибка при сохранении: ${errorText}`);
-            }
+            // alert("Цена успешно записана!");
+            setPrice('');
+            setDeliveryTerm('');
+            // Очистим данные автозаполнения полей после добавления нового артикула
+            localStorage.removeItem("handleSaveComponent");
+            localStorage.removeItem("articlePreviousEntry");
+            localStorage.removeItem("namePreviousEntry");
+            localStorage.removeItem("selectedManufacturerPreviousEntry");
+            localStorage.removeItem("selectedUnitPreviousEntry");
+            // Перезагрузим страницу
+            window.location.reload();
         } catch (error) {
-            alert(`Ошибка соединения: ${error}`);
+            alert(`Ошибка при сохранении: ${error.message}`);
         }
     };
 
     const fetchPrices = async (article) => {
         try {
-            const response = await fetch(`${ApiUrl}/api/ReturnPriceProviderArticle/${article}`, {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json",
-                }
-            });
-
-            if (!response.ok) throw new Error("Ошибка загрузки данных");
-
-            const data = await response.json();
+            const data = await fetchPricesByArticle(article);
 
             // Сохраняем имя компонента
             setName(data.nameComponent);
