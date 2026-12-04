@@ -1,6 +1,3 @@
-// Функция обработки клика на иконку редактировать компонент
-export const handleEditClick = (vendorCode) => {
-
-    localStorage.setItem("edit-article", vendorCode);
-    window.location.reload();
-};
+// Реэкспорт: файл был создан с опечаткой в имени (nandleEditClick).
+// Настоящая реализация находится в ./handleEditClick.js
+export { handleEditClick } from "./handleEditClick.js";

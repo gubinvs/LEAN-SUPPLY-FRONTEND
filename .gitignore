@@ -1,2 +1,11 @@
-node_modules
-token.js
+build/
+node_modules/
+.env
+.env.local
+.env.*.local
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

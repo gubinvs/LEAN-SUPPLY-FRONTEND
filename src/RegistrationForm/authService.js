@@ -1,41 +1,26 @@
-import ApiUrl from '../js/ApiUrl.js';
+import { autorization } from "../api/usersApi.js";
+import { ROLE_ADMIN, ROLE_PROVIDER } from "../js/roleMap.js";
+
+// Маршрут главной страницы в зависимости от роли пользователя
+const ROLE_HOME_PAGE = {
+  [ROLE_ADMIN]: "/ApplicationPanelAdmin",
+  [ROLE_PROVIDER]: "/ApplicationPanelProvider",
+};
 
 export const handleLoginSubmit = async (email, password, setMessage) => {
   try {
-    const response = await fetch(ApiUrl + "/api/Autorization", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, password }),
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const data = await response.json();
+    const data = await autorization({ email, password });
 
     if (data.token !== undefined && data.roleId !== undefined) {
       // Запишем в хранилище токен пользователя
       localStorage.setItem("token", data.token);
       // Запишем в хранилище роль в системе пользователя
       localStorage.setItem("roleId", data.roleId);
-      // Запишем в хранилище guidId пользователя 
+      // Запишем в хранилище guidId пользователя
       localStorage.setItem("guidIdCollaborator", data.guidIdCollaborator);
-    
 
-      switch (data.roleId.toLowerCase()) {
-        case "b5aff5b0-c3ac-4f1e-9467-fe13a14f6de3": // администратор
-          window.location.href = "/ApplicationPanelAdmin";
-          break;
-        case "a5219e2b-12f3-490e-99f5-1be54c55cc6d": // поставщик
-          window.location.href = "/ApplicationPanelProvider";
-          break;
-        default: 
-            window.location.href = "/ApplicationPanelCustomer"; // Заказчик
-          break;
-      }
+      window.location.href =
+        ROLE_HOME_PAGE[data.roleId.toLowerCase()] || "/ApplicationPanelCustomer";
     } else {
       setMessage(data.message || "Неизвестная ошибка.");
     }
@@ -52,4 +37,3 @@ export const redirectToRegistration = () => {
 export const redirectToPasswordRecovery = () => {
   window.location.href = "/UpdatePassword";
 };
-
