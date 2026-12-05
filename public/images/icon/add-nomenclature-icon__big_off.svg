@@ -1,19 +1,24 @@
 <svg width="26" height="30" viewBox="0 0 26 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_241_5)">
+<g clip-path="url(#clip0_246_53)">
+<mask id="mask0_246_53" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="30">
+<path d="M26 0H0V30H26V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_246_53)">
 <path d="M0 4C0 1.79086 1.79086 0 4 0H16C21.5228 0 26 4.47715 26 10V26C26 28.2091 24.2091 30 22 30H4C1.79086 30 0 28.2091 0 26V4Z" fill="#F5F6FA"/>
-<mask id="mask0_241_5" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="30">
+<mask id="mask1_246_53" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="30">
 <path d="M0 4C0 1.79086 1.79086 0 4 0H16C21.5228 0 26 4.47715 26 10V26C26 28.2091 24.2091 30 22 30H4C1.79086 30 0 28.2091 0 26V4Z" fill="white"/>
 </mask>
-<g mask="url(#mask0_241_5)">
+<g mask="url(#mask1_246_53)">
 <path d="M4 30H22C24.2091 30 26 28.2091 26 26V10C26 4.47715 21.5228 0 16 0H4C1.79086 0 0 1.79086 0 4V26C0 28.2091 1.79086 30 4 30Z" stroke-width="2" stroke="#342F2C"/>
 </g>
 <path d="M25 9.5H17" stroke="#342F2C"/>
 <path d="M17.5 1V9" stroke="#342F2C"/>
-<path d="M10 16V24" stroke="#342F2C"/>
-<path d="M6 20H14" stroke="#342F2C"/>
+<path d="M13 14V24" stroke="#342F2C"/>
+<path d="M8 19H18" stroke="#342F2C"/>
+</g>
 </g>
 <defs>
-<clipPath id="clip0_241_5">
+<clipPath id="clip0_246_53">
 <rect width="26" height="30" fill="white"/>
 </clipPath>
 </defs>

@@ -51,40 +51,35 @@ const NavigationBarMin = (
                             <li className="navigation-icon-block__item" onClick={linkPageApplicationPanel}>
                                 <img 
                                     className="navigation-icon__icon-img" 
-                                    // src="../images/icon/inform-panel-icon__big_off.svg" 
-                                    src={location.pathname === pathApplicationPanel ? "../images/icon/dachbord__icon-big_on.svg" : "../images/icon/dachbord__icon-big_off.svg"}
+                                    src="../images/icon/dachbord__icon-big_off.svg" 
                                     alt="#" 
                                 />
                             </li>
                             <li className="navigation-icon-block__item" onClick={suppliersOffers}>
                                 <img 
                                     className="navigation-icon__icon-img" 
-                                    // src="../images/icon/nomenclature-icon__big_off.svg"
-                                    src={location.pathname === pathSuppliersOffers ? "../images/icon/nomenclature__icon__big_on.svg" : "../images/icon/nomenclature-icon__big_off.svg"}
+                                    src="../images/icon/nomenclature-icon__big_off.svg"
                                     alt="#" 
                                 />
                             </li>
                             <li className="navigation-icon-block__item" onClick={linkPageEditSupplyComponent}>
                                 <img 
                                     className="navigation-icon__icon-img" 
-                                    // src="../images/icon/edit-nomenclature-icon__big_off.svg" 
-                                    src={location.pathname === pathEditSupplyComponent ? "../images/icon/edit-nomenclature-icon__big_on.svg" : "../images/icon/edit-nomenclature-icon__big_off.svg"}
+                                    src="../images/icon/edit-nomenclature-icon__big_off.svg"
                                     alt="#" 
                                 />
                             </li>
                             <li className="navigation-icon-block__item" onClick={linkPageAddComponent}>
                                 <img 
                                     className="navigation-icon__icon-img" 
-                                    // src="../images/icon/add-nomenclature-icon__big_off.svg" 
-                                    src={location.pathname === pathAddComponent ? "../images/icon/add-nomenclature-icon__big_on.svg" : "../images/icon/add-nomenclature-icon__big_off.svg"}
+                                    src="../images/icon/add-nomenclature-icon__big_off.svg"
                                     alt="#" 
                                 />
                             </li>
                             <li className="navigation-icon-block__item" onClick={linkPagePurchase}>
                                 <img 
                                     className="navigation-icon__icon-img" 
-                                    // src="../images/icon/specifications-icon__big_off.svg" 
-                                    src={location.pathname === pathPurchase ? "../images/icon/specifications-icon__big_on.svg" : "../images/icon/specifications-icon__big_off.svg"}
+                                    src="../images/icon/specifications-icon__big_off.svg"
                                     alt="#" />
                             </li>
                         </>
